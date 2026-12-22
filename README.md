@@ -104,7 +104,7 @@ negproof asks: if this phrase converted like the rest of the report, how often w
 - **Recent clicks.** Conversions can arrive days later. End the date range a week or two ago if yours do.
 - **Long lists.** At 95% confidence, a few average phrases will still look like waste by chance. Use `--confidence 99` for a long list.
 - **Meaning is your call.** `plumber salary` can be unproven and still obviously wrong for you. Add it.
-- **Tested on:** English and European number formats, both CSV downloads (commas and tabs), built from the documented columns and from API data. If your export fails, [send the header row](https://github.com/nextryus/negproof/issues/new/choose), without client data.
+- **Tested on:** real downloads from an English Google Ads account, as .csv and Excel .csv. European number formats and other languages are covered by tests with invented data only. If your export fails, [send the header row](https://github.com/nextryus/negproof/issues/new/choose), without client data.
 
 ## Why I built this
 

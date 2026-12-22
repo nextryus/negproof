@@ -27,6 +27,29 @@ test("skips the title, the date range and the summary rows", () => {
   });
 });
 
+test("reads the layout of a real manager account download", () => {
+  // Header and summary rows as Google Ads writes them (December 2026). The search terms are invented.
+  const { rows, currency } = parseReport(
+    [
+      "Search terms report",
+      "1 November 2026 - 30 November 2026",
+      "Search term,Match type,Added/Excluded,Campaign,Ad group,Currency code,TrueView avg. CPV,Avg. CPV (Converted currency),Clicks,Impr.,CTR,Avg. CPC,Avg. CPC (Converted currency),Cost,Cost (Converted currency),Campaign type,Account,Conv. rate,Conversions,Cost / conv.,Cost (Converted currency)/conv.,Converted currency code",
+      'plumber denver,Exact match,Added / Excluded,Search,Plumber,USD,0,0,"1,204","9,310",12.93%,1.74,1.60,"2,098.80","1,930.90",Search,Demo,1.25%,15.00,139.92,128.73,EUR',
+      "plumber jobs,Phrase match (close variant),Excluded,Search,Plumber,USD,0,0,3,40,7.50%,2.00,1.84,6.00,5.52,Search,Demo,0.00%,0.00,0.00,0,EUR",
+      "Total: Search,,,,,EUR,0,0,0,0, --,0,0,0,0,Search,,0.00%,0.00,0,0,EUR",
+      'Total: Search,,,,,USD,0,0,"5,000","50,000",10.00%,0,1.30,0,6500.00,Search,,2.00%,100.00,0,65.00,EUR',
+    ].join("\n"),
+  );
+  assert.equal(currency, "USD");
+  assert.deepEqual(
+    rows.map(({ clicks, cost, conversions, status }) => [clicks, cost, conversions, status]),
+    [
+      [1204, 2098.8, 15, "added / excluded"],
+      [3, 6, 0, "excluded"],
+    ],
+  );
+});
+
 test('reads the "Excel .csv" download: UTF-16 with tabs', () => {
   const text = `\uFEFF${HEADER.replaceAll(",", "\t")}\ncafé près de moi\t10\t5.50\t1`;
   const { rows } = parseReport(decode(new Uint8Array(Buffer.from(text, "utf16le"))));
