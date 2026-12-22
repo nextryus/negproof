@@ -17,6 +17,8 @@
  * @typedef {object} Report
  * @property {Row[]} rows
  * @property {string} currency   ISO code, "" when unknown
+ * @property {{ clicks: number, conversions: number } | null} hidden What Google left out of the report, null when the
+ *   report does not say
  * @property {boolean} hasStatus
  * @property {boolean} hasKeyword
  */
@@ -171,8 +173,11 @@ export function toNumber(raw, decimal) {
   return cleaned === "" ? NaN : Number(cleaned);
 }
 
+/** Google adds up the searches it does not list under this name. @param {string} term */
+const isHidden = (term) => /^(total\s*:\s*)?other search terms$/i.test(term);
+
 /** Summary lines at the bottom of an export are not search terms. @param {string} term */
-const isSummary = (term) => /^total\s*:/i.test(term) || /^other search terms$/i.test(term);
+const isSummary = (term) => /^total\s*:/i.test(term) || isHidden(term);
 
 /**
  * @param {string} text
@@ -210,10 +215,8 @@ export function parseReport(text, custom = {}) {
     return at === undefined ? "" : (record[at] ?? "").trim();
   };
 
-  const records = table.slice(header.index + 1).filter((record) => {
-    const term = cell(record, "term");
-    return term !== "" && !isSummary(term);
-  });
+  const body = table.slice(header.index + 1).filter((record) => cell(record, "term") !== "");
+  const records = body.filter((record) => !isSummary(cell(record, "term")));
   if (records.length === 0) throw new InputError("The report has a header but no search terms in it.");
 
   const decimal = decimalSeparator(
@@ -247,9 +250,26 @@ export function parseReport(text, custom = {}) {
     throw new InputError(`The report mixes currencies (${[...currencies].join(", ")}). Export one account at a time.`);
   }
 
+  const currency = [...currencies][0] ?? "";
+
+  // Manager accounts repeat the line for every currency, mostly with zeros.
+  const hiddenLines = body
+    .filter((record) => isHidden(cell(record, "term")))
+    .filter((record) => currency === "" || ["", currency].includes(cell(record, "currency")))
+    .map((record) => ({
+      clicks: toNumber(cell(record, "clicks"), decimal),
+      conversions: toNumber(cell(record, "conversions"), decimal),
+    }));
+  const hidden = hiddenLines.reduce(
+    (total, line) => ({ clicks: total.clicks + line.clicks, conversions: total.conversions + line.conversions }),
+    { clicks: 0, conversions: 0 },
+  );
+  const isKnown = hiddenLines.length > 0 && Number.isFinite(hidden.clicks) && Number.isFinite(hidden.conversions);
+
   return {
     rows,
-    currency: [...currencies][0] ?? "",
+    currency,
+    hidden: isKnown ? hidden : null,
     hasStatus: columns.status !== undefined,
     hasKeyword: columns.keyword !== undefined,
   };

@@ -57,6 +57,8 @@ export const DEMO_REPORT = [
       const [term, match, status, keyword, clicks, cost, conversions] = line.split("|");
       return `${term},${match},${status},${keyword},${clicks},USD,"${cost}",${conversions}`;
     }),
+  'Total: Search terms,,,,"1,465",USD,"14,388.40",84.00',
+  'Total: Other search terms,,,,628,USD,"5,904.10",21.00',
 ].join("\n");
 
 export const DEMO_NEGATIVES = `free

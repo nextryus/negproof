@@ -1,6 +1,6 @@
 {
   "name": "negproof",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Check negative keywords against your own Google Ads search terms before you add them.",
   "type": "module",
   "bin": {

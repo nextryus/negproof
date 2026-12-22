@@ -22,6 +22,8 @@ The demo is a made-up plumbing company with ten reasonable negatives: `free`, `c
 
 ```text
 These 10 negatives would have blocked 15 of your 84 conversions (18%).
+Google does not list the searches behind 30% of the clicks and 20% of the conversions.
+This check can't see them, so the real loss can be higher.
 
 BLOCKS CONVERSIONS  these searches brought you conversions
   free
@@ -46,7 +48,7 @@ UNPROVEN  zero conversions, but too few clicks to blame the phrase
 
 ## Check your own list
 
-1. In Google Ads: Insights and reports > Search terms. Pick 60 to 90 days, show Clicks, Cost and Conversions, then Download > .csv.
+1. In Google Ads: Insights and reports > Search terms. Pick 60 to 90 days, show Clicks, Cost and Conversions, remove any filter on the table, then Download > .csv.
 2. Put your negatives in a text file, one per line. `free` is broad match, `"free quote"` is phrase, `[free quote]` is exact.
 3. Run:
 
@@ -99,7 +101,7 @@ negproof asks: if this phrase converted like the rest of the report, how often w
 
 ## Known limits
 
-- **Only what Google shows you.** The report leaves out searches with little activity, so a negative with no conflicts here can still block a query you never saw.
+- **Only what Google shows you.** The report leaves out searches with little activity, so a negative that looks clean here can still block a query you never saw. When the download has a `Total: Other search terms` line, negproof tells you how much is missing. Reports pulled through the API and downloads in other languages don't get that number.
 - **Misspellings.** Google applies negatives to misspellings too. negproof matches words as written.
 - **Recent clicks.** Conversions can arrive days later. End the date range a week or two ago if yours do.
 - **Long lists.** At 95% confidence, a few average phrases will still look like waste by chance. Use `--confidence 99` for a long list.

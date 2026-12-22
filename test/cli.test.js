@@ -24,6 +24,7 @@ test("--demo shows the result and exits 0", () => {
   const { status, stdout } = run(["--demo"]);
   assert.equal(status, 0);
   assert.match(stdout, /would have blocked 15 of your 84 conversions \(18%\)/);
+  assert.match(stdout, /behind 30% of the clicks and 20% of the conversions/);
   assert.ok(!stdout.includes("\u001b["), "no colors when piped");
 });
 
@@ -45,6 +46,7 @@ test("--paste prints only what is proven, nothing else", () => {
 test("--json is valid and complete", () => {
   const result = JSON.parse(run([report, "--check", list, "--json"]).stdout);
   assert.equal(result.currency, "USD");
+  assert.deepEqual(result.hidden, { clicks: 628, conversions: 21 });
   assert.equal(result.findings.length, 10);
   assert.equal(result.findings[0].verdict, "blocks-conversions");
 });

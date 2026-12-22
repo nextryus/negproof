@@ -50,6 +50,20 @@ test("reads the layout of a real manager account download", () => {
   );
 });
 
+test("reads how much Google left out", () => {
+  const header = `${HEADER},Currency code`;
+  const line = "plumber,10,20.00,1.00,USD";
+  /** @param {string[]} lines */
+  const hidden = (...lines) => parseReport([header, line, ...lines].join("\n")).hidden;
+  assert.deepEqual(hidden('Total: Other search terms,"2,436",0,62.50,USD', "Total: Other search terms,7,0,3.00,EUR"), {
+    clicks: 2436,
+    conversions: 62.5,
+  });
+  assert.deepEqual(hidden("Other search terms,5,9.00,0.00,"), { clicks: 5, conversions: 0 });
+  assert.equal(hidden("Total: Search terms,10,20.00,1.00,USD"), null);
+  assert.equal(hidden("Total: Other search terms,n/a,0,0,USD"), null);
+});
+
 test('reads the "Excel .csv" download: UTF-16 with tabs', () => {
   const text = `\uFEFF${HEADER.replaceAll(",", "\t")}\ncafé près de moi\t10\t5.50\t1`;
   const { rows } = parseReport(decode(new Uint8Array(Buffer.from(text, "utf16le"))));

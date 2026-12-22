@@ -1,7 +1,7 @@
 // @ts-check
 import { check } from "../src/analyze.js";
 import { DEMO_NEGATIVES, DEMO_REPORT } from "../src/demo.js";
-import { count, explain, headline, money, plural, VERDICTS } from "../src/format.js";
+import { count, explain, headline, hiddenNote, money, plural, VERDICTS } from "../src/format.js";
 import { parseNegatives, splitWords } from "../src/negatives.js";
 import { decode, InputError, parseReport } from "../src/parse.js";
 
@@ -90,6 +90,8 @@ function buildResult() {
   if (!upload)
     nodes.push(el("p", "demo-note", "Demo data from a made-up plumbing company. Add your own report to replace it."));
   nodes.push(el("p", "headline", headline(result)));
+  const note = hiddenNote(report);
+  if (note) nodes.push(el("p", "hidden-note", note));
 
   for (const verdict of /** @type {(keyof typeof VERDICTS)[]} */ (Object.keys(VERDICTS))) {
     const findings = result.findings.filter((finding) => finding.verdict === verdict);

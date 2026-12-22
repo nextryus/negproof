@@ -51,6 +51,24 @@ export function headline({ account, blocked, findings }) {
 }
 
 /**
+ * How much of the account the check could not see. Empty when the report does not say, or nothing is hidden.
+ * @param {import("./parse.js").Report} report
+ */
+export function hiddenNote({ rows, hidden }) {
+  if (!hidden || hidden.clicks === 0) return "";
+  /** @param {"clicks" | "conversions"} field */
+  const share = (field) => {
+    const listed = rows.reduce((total, row) => total + row[field], 0);
+    return percent(hidden[field] / (hidden[field] + listed));
+  };
+  const conversions = hidden.conversions > 0 ? ` and ${share("conversions")} of the conversions` : "";
+  return (
+    `Google does not list the searches behind ${share("clicks")} of the clicks${conversions}. ` +
+    "This check can't see them, so the real loss can be higher."
+  );
+}
+
+/**
  * Why the negative got its verdict.
  * @param {Finding} finding
  * @param {Totals} average

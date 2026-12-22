@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { parseArgs, styleText } from "node:util";
 import { check } from "../src/analyze.js";
 import { DEMO_NEGATIVES, DEMO_REPORT } from "../src/demo.js";
-import { count, explain, headline, money, plural, VERDICTS } from "../src/format.js";
+import { count, explain, headline, hiddenNote, money, plural, VERDICTS } from "../src/format.js";
 import { parseNegatives } from "../src/negatives.js";
 import { decode, InputError, parseReport } from "../src/parse.js";
 
@@ -137,9 +137,14 @@ function printBaseline(baseline, cash) {
 const section = (title, meaning, style) =>
   console.log(`\n${paint(style, title.toUpperCase())}  ${paint("dim", meaning)}`);
 
-/** @param {import("../src/analyze.js").CheckResult} result @param {(value: number) => string} cash */
-function printCheck(result, cash) {
+/**
+ * @param {import("../src/analyze.js").CheckResult} result
+ * @param {string} note
+ * @param {(value: number) => string} cash
+ */
+function printCheck(result, note, cash) {
   console.log(paint("bold", headline(result)));
+  if (note) console.log(wrap(note, 0));
   for (const verdict of /** @type {(keyof typeof VERDICTS)[]} */ (Object.keys(VERDICTS))) {
     const findings = result.findings.filter((finding) => finding.verdict === verdict);
     if (findings.length === 0) continue;
@@ -212,11 +217,12 @@ function main(argv) {
   }
 
   const result = check(report.rows, parseNegatives(list), options);
-  if (values.json) console.log(JSON.stringify({ currency: report.currency, ...result }, null, 2));
+  if (values.json)
+    console.log(JSON.stringify({ currency: report.currency, hidden: report.hidden, ...result }, null, 2));
   else if (values.paste) {
     for (const finding of result.findings)
       if (finding.verdict === "waste" && !finding.conflict) console.log(finding.negative);
-  } else printCheck(result, cash);
+  } else printCheck(result, hiddenNote(report), cash);
   return !values.demo && result.blocked.conversions > 0 ? 1 : 0;
 }
 
