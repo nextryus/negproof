@@ -1,0 +1,22 @@
+name: Bug or unreadable report
+description: Wrong verdict, crash, or an export negproof can't read
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not paste client data. The header row and one invented line are enough.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: header
+    attributes:
+      label: Header row of your export, plus one made-up line
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Web page, or the command you ran and your Node version

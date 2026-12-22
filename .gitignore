@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+.env*
+# Real exports hold client data. Never commit them.
+*.csv
+*.tsv
+*.xlsx

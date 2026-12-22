@@ -1,0 +1,47 @@
+{
+  "name": "negproof",
+  "version": "0.1.0",
+  "description": "Check negative keywords against your own Google Ads search terms before you add them.",
+  "type": "module",
+  "bin": {
+    "negproof": "bin/negproof.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "demo": "node bin/negproof.js --demo",
+    "lint": "biome check .",
+    "typecheck": "tsc",
+    "test": "node --test",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "keywords": [
+    "google-ads",
+    "negative-keywords",
+    "search-terms",
+    "ppc",
+    "cli",
+    "sem"
+  ],
+  "author": "Lucian Budeanu (https://nextry.ro)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nextryus/negproof.git"
+  },
+  "bugs": "https://github.com/nextryus/negproof/issues",
+  "homepage": "https://nextryus.github.io/negproof/",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

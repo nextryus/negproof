@@ -1,0 +1,23 @@
+name: Feature request
+description: Tell me what would make this useful in your week
+labels: [enhancement]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What were you trying to do when you missed this?
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who adds the negatives in your accounts?
+      options:
+        - Me, by hand
+        - A script or an ads tool
+        - An AI agent, with my approval
+        - An AI agent, on its own

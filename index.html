@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>negproof: check negative keywords before you add them</title>
+    <meta
+      name="description"
+      content="Paste your negative keywords and your Google Ads search terms report. See which ones would have blocked conversions. Runs in your browser."
+    />
+    <link rel="icon" href="web/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="web/style.css" />
+    <script type="module" src="web/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="name" href="https://github.com/nextryus/negproof">negproof</a>
+      <a href="https://github.com/nextryus/negproof">Source on GitHub</a>
+    </header>
+
+    <main>
+      <div class="intro">
+        <h1>Which of your negative keywords would <s>block</s> a customer?</h1>
+        <p>
+          Paste the negatives you plan to add to Google Ads. negproof runs them against your own search terms report and
+          shows the conversions each one would have blocked.
+        </p>
+      </div>
+
+      <form id="inputs">
+        <div class="field">
+          <label for="negatives">Negatives, one per line</label>
+          <textarea id="negatives" rows="11" spellcheck="false" aria-describedby="negatives-help"></textarea>
+          <p id="negatives-help" class="help"><code>free</code> broad, <code>"free quote"</code> phrase, <code>[free quote]</code> exact</p>
+        </div>
+
+        <div class="field">
+          <label for="report">Search terms report</label>
+          <div id="drop">
+            <input id="report" type="file" accept=".csv,.tsv,.txt" aria-describedby="report-help" />
+            <p id="source" aria-live="polite"></p>
+          </div>
+          <p id="report-help" class="help">
+            Google Ads &gt; Insights and reports &gt; Search terms &gt; Download &gt; .csv, 60 to 90 days, with Clicks,
+            Cost and Conversions.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="brand">Your brand name (optional)</label>
+          <input id="brand" type="text" autocomplete="off" aria-describedby="brand-help" />
+          <p id="brand-help" class="help">Brand searches convert far more often, so they are kept out of the average.</p>
+        </div>
+
+        <p class="private">
+          Your report stays in this tab. The page's security policy blocks outgoing requests, so the file is never
+          uploaded.
+        </p>
+      </form>
+
+      <section id="result" aria-live="polite" aria-label="Result"></section>
+    </main>
+
+    <footer>
+      <p>
+        v0.1, MIT license. Built by <a href="https://github.com/lucianbudeanu">Lucian Budeanu</a> at
+        <a href="https://nextry.ro">nextry</a>. Wrong verdict or a report it can't read?
+        <a href="https://github.com/nextryus/negproof/issues/new/choose">Open an issue</a>.
+      </p>
+    </footer>
+    <noscript>This page needs JavaScript: the check runs in your browser.</noscript>
+  </body>
+</html>
