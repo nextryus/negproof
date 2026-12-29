@@ -40,7 +40,7 @@
   "bugs": "https://github.com/nextryus/negproof/issues",
   "homepage": "https://nextryus.github.io/negproof/",
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2"
   }
